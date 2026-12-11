@@ -59,7 +59,7 @@ async def retrieve(
             ).all()
         ]
 
-    if settings.provider_key:
+    if settings.provider_key and settings.embedding_model.strip():
         try:
             (query_vector,) = await embed([query], settings, client)
         except (httpx.HTTPError, ValueError, KeyError, TypeError):

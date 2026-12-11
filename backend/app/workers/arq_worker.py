@@ -44,6 +44,7 @@ async def parse_document(ctx, raw_user_id: str, raw_doc_id: str):
             embeddings = [None] * len(pages)
             if (
                 settings.provider_key
+                and settings.embedding_model.strip()
                 and sessions.kw["bind"].dialect.name == "postgresql"
             ):
                 try:
