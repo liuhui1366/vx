@@ -130,6 +130,10 @@ function requestJson<T>(options: {
   });
 }
 
+function isLocalApiEndpoint(baseUrl: string): boolean {
+  return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(baseUrl);
+}
+
 /**
  * 1. 微信登录：POST /api/v1/auth/wx-login
  */
@@ -140,12 +144,30 @@ export async function wxLogin(): Promise<AuthSession> {
   }
 
   const code = await getWxLoginCode();
-  const resp = await requestJson<WxLoginResponse>({
-    path: '/auth/wx-login',
-    method: 'POST',
-    data: { code },
-  });
-  return saveAuthSession(resp.token, resp.user_id, resp.expires_in);
+  try {
+    const resp = await requestJson<WxLoginResponse>({
+      path: '/auth/wx-login',
+      method: 'POST',
+      data: { code },
+    });
+    return saveAuthSession(resp.token, resp.user_id, resp.expires_in);
+  } catch (err) {
+    // 微信开发者工具在未配置真实 WX_SECRET 的本地后端联调时，自动回退到 dev_* 测试凭证
+    if (
+      err instanceof ApiError &&
+      err.code === 'WX_LOGIN_FAILED' &&
+      !code.startsWith('dev_') &&
+      isLocalApiEndpoint(getApiBaseUrl())
+    ) {
+      const resp = await requestJson<WxLoginResponse>({
+        path: '/auth/wx-login',
+        method: 'POST',
+        data: { code: CONFIG.devFallbackCode },
+      });
+      return saveAuthSession(resp.token, resp.user_id, resp.expires_in);
+    }
+    throw err;
+  }
 }
 
 export async function ensureAuthenticated(
