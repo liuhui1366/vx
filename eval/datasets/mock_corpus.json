@@ -1,0 +1,252 @@
+{
+  "documents": [
+    {
+      "doc_id": "0c1cdbdb-e751-4dff-9b12-e87d1dc56599",
+      "title": "Harbor backup exercise",
+      "pages": [
+        {
+          "page_num": 1,
+          "chunks": [
+            "Harbor backup exercise SBX-17 covers the synthetic LedgerLab service. The primary vault is Birch; the recovery vault is Cedar.",
+            "The on-call role for the exercise is called Recovery Steward. The exercise started on 3 March 2025."
+          ]
+        },
+        {
+          "page_num": 2,
+          "chunks": [
+            "The hourly backup job writes an encrypted snapshot to Birch every 60 minutes. The daily immutable copy is placed in Cedar at 02:15 UTC.",
+            "Checkpoints are retained for 14 days in Birch. A normal checkpoint contains the database and the object manifest."
+          ]
+        },
+        {
+          "page_num": 3,
+          "chunks": [
+            "For the baseline restore drill, engineers replay logs in sequence from Birch and validate records manually.",
+            "Baseline restore drill results | median recovery time: 42 minutes | recovery point: 15 minutes | integrity: 98.5%."
+          ]
+        },
+        {
+          "page_num": 4,
+          "chunks": [
+            "The revised restore drill uses parallel replay from Cedar. Engineers run the manifest verifier before opening traffic.",
+            "Revised restore drill results | median recovery time: 24 minutes | recovery point: 5 minutes | integrity: 99.8%."
+          ]
+        },
+        {
+          "page_num": 5,
+          "chunks": [
+            "Checkpoint audit by batch | Amber: 80 checked, 2 failed | Blue: 120 checked, 0 failed | Coral: 100 checked, 3 failed.",
+            "An audit failure means a missing manifest digest. The audit counted checkpoint records, rather than entire archives."
+          ]
+        },
+        {
+          "page_num": 6,
+          "chunks": [
+            "Recovery acceptance requires two independent sign-offs. The second reviewer compares checksums and then records a handover ticket.",
+            "The recovery target used for acceptance is 30 minutes. Targets in this checklist are planning limits."
+          ]
+        },
+        {
+          "page_num": 7,
+          "chunks": [
+            "The network damage simulation stops replication for 25 minutes. After reconnecting, Cedar catches up from the latest manifest.",
+            "The exercise did not remove archived snapshots during this scenario."
+          ]
+        },
+        {
+          "page_num": 8,
+          "chunks": [
+            "The rollback checklist diverts new writes to Birch while Cedar is investigated. The current rotation uses the radio call sign Pebble.",
+            "The rehearsal schedule includes a monthly dry run and a quarterly failover. An incident write-up records the result."
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "eb97988a-5440-497c-955c-297bc0acdd12",
+      "title": "Lark search pilot",
+      "pages": [
+        {
+          "page_num": 1,
+          "chunks": [
+            "The Lark search pilot studied a synthetic catalog named FieldShelf. The pilot identifier was LS-44 and the technical lead role was Index Custodian.",
+            "The pilot used three regions: North, Central, and South. Participants searched a frozen copy of the catalog."
+          ]
+        },
+        {
+          "page_num": 2,
+          "chunks": [
+            "The catalog index refreshes every 6 hours. Each refresh reads the listing name, unit size, and catalog section.",
+            "Before publishing an index, the scheduler trims withdrawn listings. These items remain available in the archive."
+          ]
+        },
+        {
+          "page_num": 3,
+          "chunks": [
+            "The legacy lookup sorted listings by literal token overlap. Legacy lookup quality | top-five recall: 72% | median response latency: 95 ms.",
+            "Each legacy quality run used 200 held-out queries. The benchmark included abbreviated listing types."
+          ]
+        },
+        {
+          "page_num": 4,
+          "chunks": [
+            "The blended lookup combines lexical and semantic rankings. Blended lookup quality | top-five recall: 86% | median response latency: 118 ms.",
+            "The blended quality run used the same fixed queries. An additional filter blocks withdrawn listings in both versions."
+          ]
+        },
+        {
+          "page_num": 5,
+          "chunks": [
+            "Query error audit | North: 48 reviewed, 5 wrong | Central: 62 reviewed, 3 wrong | South: 57 reviewed, 7 wrong.",
+            "The region column is assigned from the requester profile. Errors here are incorrect matches, rather than transport failures."
+          ]
+        },
+        {
+          "page_num": 6,
+          "chunks": [
+            "Requests that contain an unknown model code are marked NEEDS_REVIEW. Support receives each queue update at 16:30 UTC.",
+            "Escalations are removed from the pending queue after the second successful review."
+          ]
+        },
+        {
+          "page_num": 7,
+          "chunks": [
+            "The acceptance plan sets a top-five recall threshold of 80%. It also asks for median latency under 130 ms with the frozen catalog.",
+            "This page defines targets, while the quality run pages record observed benchmark values."
+          ]
+        },
+        {
+          "page_num": 8,
+          "chunks": [
+            "The stop procedure restores the previous catalog alias and freezes updates. The recovery contact is the Catalog Duty role.",
+            "The catalog alias used by the stop procedure is fieldshelf-stable. Operations records rollback results separately."
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "d5efa74f-1c72-494f-9006-5039655ac43b",
+      "title": "Willow cold-chain rehearsal",
+      "pages": [
+        {
+          "page_num": 1,
+          "chunks": [
+            "The Willow cold-chain rehearsal covered crates of synthetic sample packs. Its coordinator role was Dispatch Marshal and the exercise identifier was WC-09.",
+            "Three loading docks took part: Dock Elm, Dock Fir, and Dock Oak. The rehearsal began on a weekday morning."
+          ]
+        },
+        {
+          "page_num": 2,
+          "chunks": [
+            "Sensors record crate temperature every 90 seconds. A reading above 8 degrees Celsius is flagged as an excursion.",
+            "The local buffer retains readings for 36 hours if connectivity drops."
+          ]
+        },
+        {
+          "page_num": 3,
+          "chunks": [
+            "The morning leg departed Dock Elm at 07:40. Standard insulated crates were used without a gel insert.",
+            "Morning leg measurements | transit: 52 minutes | peak temperature: 7.4 C | flagged crates: 3."
+          ]
+        },
+        {
+          "page_num": 4,
+          "chunks": [
+            "The afternoon leg departed Dock Oak at 13:10. Crews used insulated crates with a gel insert.",
+            "Afternoon leg measurements | transit: 46 minutes | peak temperature: 6.1 C | flagged crates: 1."
+          ]
+        },
+        {
+          "page_num": 5,
+          "chunks": [
+            "Dock scan table | Elm: 72 packages, 4 scans missing | Fir: 64 packages, 1 scan missing | Oak: 86 packages, 2 scans missing.",
+            "The dock scan table counts missing arrival scans in the rehearsal window."
+          ]
+        },
+        {
+          "page_num": 6,
+          "chunks": [
+            "A flagged crate is isolated in Bay 4. The Dispatch Marshal records the tag and asks for the temperature log.",
+            "The incident form is called Cold Hold. A reviewer signs the form before the crate returns."
+          ]
+        },
+        {
+          "page_num": 7,
+          "chunks": [
+            "The maximum planned transit time is 50 minutes. The route budget includes unloading time at the destination.",
+            "The planned maximum is used for acceptance, while the leg measurement pages contain the observed values."
+          ]
+        },
+        {
+          "page_num": 8,
+          "chunks": [
+            "Battery swap trays are labeled Slate. Operators check probe placement with a paper checklist before a new shift.",
+            "Dock Elm keeps the probe placement cards in the departure cabinet."
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "fbe1e55d-3bf1-4b6a-8f2f-52be80e90e4a",
+      "title": "Juniper gateway rollout",
+      "pages": [
+        {
+          "page_num": 1,
+          "chunks": [
+            "The Juniper gateway rollout reviewed a synthetic API for ParcelBench. The rollout identifier was JG-31.",
+            "The scheduling role was Release Watcher. The experimental endpoints were all served in the integration environment."
+          ]
+        },
+        {
+          "page_num": 2,
+          "chunks": [
+            "The initial rollout uses a canary share of 5% for 20 minutes. New routes are admitted after the safety review.",
+            "The on-call page fires when the gateway error rate stays above 2% for three minutes."
+          ]
+        },
+        {
+          "page_num": 3,
+          "chunks": [
+            "Before the gateway change, requests were queued in a single pool. Before measurements | median latency: 140 ms | error rate: 1.8% | throughput: 410 rps.",
+            "The measured load used the same route mix planned for rollout."
+          ]
+        },
+        {
+          "page_num": 4,
+          "chunks": [
+            "After the gateway change, requests were distributed across three pools. After measurements | median latency: 106 ms | error rate: 0.9% | throughput: 530 rps.",
+            "The after measurements used an identical workload with the new pools enabled."
+          ]
+        },
+        {
+          "page_num": 5,
+          "chunks": [
+            "Route verification table | Intake: 120 probes, 2 errors | Status: 180 probes, 0 errors | Label: 140 probes, 4 errors.",
+            "Probes are synthetic requests over one rollout window. Repeated probes count as separate rows in the tally."
+          ]
+        },
+        {
+          "page_num": 6,
+          "chunks": [
+            "The emergency rollback pins the route table to version R17. It requires approval from the Release Watcher.",
+            "Rollback notices use the incident tag GATEWAY_REVERT. The approval message references the active rollout identifier."
+          ]
+        },
+        {
+          "page_num": 7,
+          "chunks": [
+            "The performance acceptance target is a median latency of at most 120 ms. The target error rate is below 1.2%.",
+            "The performance thresholds apply to requests in the experimental route mix."
+          ]
+        },
+        {
+          "page_num": 8,
+          "chunks": [
+            "The last traffic replay includes a 15-minute warmup. After warmup, the reporter publishes the window summary.",
+            "The safe-state checklist includes a checksum of the active route table and a signed window summary."
+          ]
+        }
+      ]
+    }
+  ]
+}
