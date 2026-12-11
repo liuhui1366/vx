@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local Runtime Data
+backend/data/
+backend/uploads/
+
+# Node / Miniapp
+node_modules/
+miniprogram_npm/
+dist/
+.DS_Store
+
+# Eval temp outputs
+eval/reports/*.json
