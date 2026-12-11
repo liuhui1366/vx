@@ -1,0 +1,135 @@
+.mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet {
+  background-color: #ffffff;
+  border-top-left-radius: 28rpx;
+  border-top-right-radius: 28rpx;
+  padding: 28rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.page-pill {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1rpx solid #bfdbfe;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.close-btn {
+  font-size: 26rpx;
+  color: #64748b;
+  padding: 8rpx 12rpx;
+}
+
+.doc-meta {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #475569;
+}
+
+.doc-label {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.doc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.tabs-row {
+  display: inline-flex;
+  gap: 12rpx;
+}
+
+.tab-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  color: #475569;
+  background-color: #f1f5f9;
+}
+
+.tab-active {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.quote-scroll {
+  max-height: 44vh;
+}
+
+.quote-box {
+  background-color: #f8fafc;
+  border-left: 8rpx solid #2563eb;
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.quote-tag {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 12rpx;
+}
+
+.quote-text {
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 48rpx 0;
+  color: #94a3b8;
+  font-size: 26rpx;
+}

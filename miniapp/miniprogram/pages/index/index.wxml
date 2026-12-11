@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 顶部登录与联调模式栏 -->
+  <view class="status-bar">
+    <view class="auth-chip" bindtap="onRetryLogin">
+      <view class="dot {{authStatus === 'ready' ? 'dot-ok' : authStatus === 'error' ? 'dot-err' : 'dot-wait'}}"></view>
+      <text wx:if="{{authStatus === 'ready'}}" class="auth-text">已登录 · {{shortUserId}}</text>
+      <text wx:elif="{{authStatus === 'loading'}}" class="auth-text">微信登录中...</text>
+      <text wx:else class="auth-text auth-text-err">登录失败，点击重试</text>
+    </view>
+
+    <view class="mode-chip {{useMock ? 'mode-mock' : 'mode-live'}}" bindtap="onToggleMode">
+      {{useMock ? 'Mock 体验中' : '本地后端联调'}}
+    </view>
+  </view>
+
+  <view wx:if="{{!useMock}}" class="endpoint-hint">
+    接口地址：{{apiBaseUrl}}
+  </view>
+
+  <!-- 上传 PDF 主卡片 -->
+  <view class="upload-card">
+    <view class="upload-title">上传 PDF 开始精读问答</view>
+    <view class="upload-desc">从微信聊天记录选取 PDF，解析完成后即可提问并定位原页码引用（单文件 ≤ 20 MB）</view>
+
+    <button
+      class="primary-btn"
+      disabled="{{uploading}}"
+      bindtap="onChoosePdf"
+    >
+      {{uploading ? '上传中...' : '从微信聊天选择 PDF'}}
+    </button>
+
+    <view wx:if="{{useMock && !uploading}}" class="mock-upload-link" bindtap="onMockQuickUpload">
+      或点击模拟上传一份测试 PDF（体验状态轮询）
+    </view>
+
+    <view wx:if="{{uploading}}" class="progress-wrap">
+      <view class="progress-meta">
+        <text class="progress-name">{{uploadingTitle}}</text>
+        <text class="progress-pct">{{uploadProgress}}%</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{uploadProgress}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文档列表 -->
+  <view class="section-header">
+    <text class="section-title">我的文档</text>
+    <text class="section-count">{{documents.length}} 份</text>
+  </view>
+
+  <view wx:if="{{documents.length === 0}}" class="empty-card">
+    <text class="empty-title">还没有上传 PDF</text>
+    <text class="empty-desc">点击上方按钮选择一份 PDF 文档开始体验</text>
+  </view>
+
+  <view wx:else class="doc-list">
+    <view
+      wx:for="{{documents}}"
+      wx:key="doc_id"
+      class="doc-card"
+      data-doc-id="{{item.doc_id}}"
+      bindtap="onTapDocument"
+    >
+      <view class="doc-top">
+        <view class="pdf-badge">PDF</view>
+        <view class="doc-info">
+          <view class="doc-title">{{item.title}}</view>
+          <view class="doc-sub">
+            <text>{{item.sizeText}}</text>
+            <text wx:if="{{item.timeText}}" class="sep">·</text>
+            <text wx:if="{{item.timeText}}">{{item.timeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="doc-bottom">
+        <view class="status-pill {{item.statusClass}}">
+          {{item.statusText}}
+        </view>
+
+        <view class="doc-actions">
+          <text wx:if="{{item.status === 'READY'}}" class="action-enter">进入问答 →</text>
+          <text wx:elif="{{item.status === 'PENDING' || item.status === 'PARSING'}}" class="action-hint">自动刷新中</text>
+          <text
+            class="action-remove"
+            data-doc-id="{{item.doc_id}}"
+            catchtap="onRemoveDocument"
+          >移除</text>
+        </view>
+      </view>
+
+      <view wx:if="{{item.status === 'FAILED' && item.error_msg}}" class="doc-error">
+        {{item.error_msg}}
+      </view>
+    </view>
+  </view>
+</view>

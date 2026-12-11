@@ -1,0 +1,40 @@
+<view wx:if="{{visible}}" class="mask" bindtap="onClose">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-header">
+      <view class="header-left">
+        <text class="sheet-title">原文引用溯源</text>
+        <view wx:if="{{activeCitation}}" class="page-pill">
+          第 {{activeCitation.page_num}} 页
+        </view>
+      </view>
+      <view class="close-btn" bindtap="onClose">关闭</view>
+    </view>
+
+    <view wx:if="{{docTitle}}" class="doc-meta">
+      <text class="doc-label">来源文档：</text>
+      <text class="doc-name">{{docTitle}}</text>
+    </view>
+
+    <scroll-view wx:if="{{citations.length > 1}}" scroll-x class="tabs-scroll">
+      <view class="tabs-row">
+        <view
+          wx:for="{{citations}}"
+          wx:key="index"
+          class="tab-item {{currentIndex === item.index ? 'tab-active' : ''}}"
+          data-index="{{item.index}}"
+          bindtap="onSelectTab"
+        >
+          [{{item.index}}] 第 {{item.page_num}} 页
+        </view>
+      </view>
+    </scroll-view>
+
+    <scroll-view scroll-y class="quote-scroll">
+      <view wx:if="{{activeCitation}}" class="quote-box">
+        <view class="quote-tag">引用 [{{activeCitation.index}}] · 第 {{activeCitation.page_num}} 页原文摘录</view>
+        <text class="quote-text" user-select>{{activeCitation.quote}}</text>
+      </view>
+      <view wx:else class="empty-tip">暂无对应页码的原文摘录</view>
+    </scroll-view>
+  </view>
+</view>

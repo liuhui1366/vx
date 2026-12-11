@@ -1,0 +1,131 @@
+<view class="chat-page">
+  <!-- 顶部当前 PDF 上下文栏 -->
+  <view class="doc-bar">
+    <view class="doc-bar-badge">PDF</view>
+    <text class="doc-bar-title">{{docTitle}}</text>
+    <text wx:if="{{pageCount > 0}}" class="doc-bar-pages">共 {{pageCount}} 页</text>
+  </view>
+
+  <!-- 消息滚动区 -->
+  <scroll-view
+    class="msg-scroll"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{scrollIntoView}}"
+  >
+    <view class="msg-list">
+      <view wx:if="{{messages.length === 0}}" class="welcome-card">
+        <view class="welcome-title">围绕当前 PDF 提问</view>
+        <view class="welcome-desc">回答中的 [1]、[2] 角标均可点击，直接查看对应页码与原文摘录。</view>
+        <view class="suggestion-list">
+          <view
+            wx:for="{{suggestedQuestions}}"
+            wx:key="*this"
+            class="suggestion-chip"
+            data-query="{{item}}"
+            bindtap="onTapSuggestion"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        id="msg_{{item.id}}"
+        class="msg-row {{item.role === 'user' ? 'row-user' : 'row-assistant'}}"
+      >
+        <!-- 用户气泡 -->
+        <view wx:if="{{item.role === 'user'}}" class="user-bubble">
+          <text user-select>{{item.content}}</text>
+        </view>
+
+        <!-- 助手回答卡片 -->
+        <view wx:else class="assistant-card">
+          <view wx:if="{{item.streaming && !item.content}}" class="thinking-row">
+            <view class="thinking-dot"></view>
+            <text class="thinking-text">正在检索相关页码并生成回答...</text>
+          </view>
+
+          <view wx:if="{{item.segments.length > 0}}" class="answer-body">
+            <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="index">
+              <text wx:if="{{seg.kind === 'text'}}" class="answer-text" user-select>{{seg.text}}</text>
+              <text
+                wx:else
+                class="cite-badge"
+                data-msg-id="{{item.id}}"
+                data-cite-index="{{seg.index}}"
+                bindtap="onTapCitation"
+              >{{seg.label}}</text>
+            </block>
+            <text wx:if="{{item.streaming}}" class="cursor">▍</text>
+          </view>
+
+          <view wx:if="{{item.aborted}}" class="aborted-tag">已停止生成</view>
+
+          <view wx:if="{{item.errorMsg}}" class="error-box">
+            {{item.errorMsg}}
+          </view>
+
+          <!-- 页码引用快捷胶囊栏 -->
+          <view wx:if="{{item.citations.length > 0}}" class="citations-bar">
+            <view class="citations-label">原文页码引用</view>
+            <view class="citations-pills">
+              <view
+                wx:for="{{item.citations}}"
+                wx:for-item="cite"
+                wx:key="index"
+                class="cite-pill"
+                data-msg-id="{{item.id}}"
+                data-cite-index="{{cite.index}}"
+                bindtap="onTapCitation"
+              >
+                [{{cite.index}}] 第 {{cite.page_num}} 页
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view id="scroll_bottom_anchor" class="bottom-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="composer">
+    <view wx:if="{{isStreaming}}" class="stop-bar">
+      <view class="stop-btn" bindtap="onStopGenerate">■ 停止生成</view>
+    </view>
+
+    <view class="input-row">
+      <input
+        class="query-input"
+        type="text"
+        value="{{inputText}}"
+        placeholder="输入你的问题，支持定位原文页码..."
+        maxlength="1000"
+        confirm-type="send"
+        disabled="{{isStreaming}}"
+        bindinput="onInput"
+        bindconfirm="onSend"
+      />
+      <button
+        class="send-btn"
+        disabled="{{isStreaming || !inputText}}"
+        bindtap="onSend"
+      >
+        发送
+      </button>
+    </view>
+  </view>
+
+  <!-- 原文页码引用弹窗 -->
+  <citation-modal
+    visible="{{modalVisible}}"
+    docTitle="{{docTitle}}"
+    citations="{{modalCitations}}"
+    activeIndex="{{modalActiveIndex}}"
+    bind:close="onCloseCitationModal"
+  />
+</view>
